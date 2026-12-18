@@ -7,6 +7,7 @@ print("2. Buscar un hospital por su ID")
 print("3. Insertar un nuevo hospital")
 print("4. Eliminar un hospital por su ID")
 print("5. Modificar un hospital por su ID")
+print("6. Buscar hospitales que acaben por una letra insertada")
 print("Seleccione una opcion")
 opcion = int(input())
 if (opcion == 1):
@@ -37,4 +38,9 @@ elif (opcion == 5):
     camas = int(input("Numero de camas del hospital: "))
     respuesta = service.updateHospitalId(id, nombre, direccion, telefono, camas)
     print(f"Registros actualizados: {respuesta}")
+elif (opcion == 6):
+    letra = input("Letra de fin del nombre de hospital: ")
+    hospitales = service.getHospitalLetraFinal(letra)
+    for hosp in hospitales:
+        print(f"{hosp.id} - {hosp.nombre} - {hosp.direccion} - {hosp.telefono} - {hosp.camas}")
 print("Fin de programa")

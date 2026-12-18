@@ -60,3 +60,20 @@ class ServiceHospital:
         self.connection.commit()
         cursor.close()
         return registros
+
+    def getHospitalLetraFinal(self, letra):
+        patron = f"%{letra}"
+        sql = "select * from HOSPITAL where nombre like :patron"
+        cursor = self.connection.cursor()
+        cursor.execute(sql, {"patron": patron})
+        hospitales = []
+        for row in cursor:
+            hospital = Hospital()
+            hospital.id = row[0]
+            hospital.nombre = row[1]
+            hospital.direccion = row[2]
+            hospital.telefono = row[3]
+            hospital.camas = row[4]
+            hospitales.append(hospital)
+        cursor.close()
+        return hospitales
