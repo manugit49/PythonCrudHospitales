@@ -1,4 +1,5 @@
-from services.serviceshospitalesmysql import ServiceHospital
+#from services.serviceshospitalesmysql import ServiceHospital
+from services.servicehospitalesoracle import ServiceHospital
 print("Programa para crud en hospitales")
 service = ServiceHospital()
 print("1. Mostrar todos los hospitales")
