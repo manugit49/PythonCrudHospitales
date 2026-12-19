@@ -61,8 +61,8 @@ class ServiceHospital:
         cursor.close()
         return registros
 
-    def getHospitalLetraFinal(self, letra):
-        patron = f"%{letra}"
+    def getHospitalLetraInicial(self, letra):
+        patron = f"{letra}%"
         sql = "select * from HOSPITAL where nombre like :patron"
         cursor = self.connection.cursor()
         cursor.execute(sql, {"patron": patron})
