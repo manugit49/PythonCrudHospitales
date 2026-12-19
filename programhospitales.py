@@ -1,4 +1,5 @@
 from services.servicehospitalesmysql import ServiceHospital
+from utils.drawhospitales import dibujarHospitales
 #from services.servicehospitalesoracle import ServiceHospital
 print("Programa para crud en hospitales")
 service = ServiceHospital()
@@ -12,8 +13,7 @@ print("Seleccione una opcion")
 opcion = int(input())
 if (opcion == 1):
     hospitales = service.getHospitales()
-    for hosp in hospitales:
-        print(f"{hosp.id} - {hosp.nombre} - {hosp.direccion} - {hosp.telefono} - {hosp.camas}")
+    dibujarHospitales(hospitales)
 elif (opcion == 2):
     id = int(input("Ingrese el ID del hospital: "))
     hospital = service.buscarHospitalId(id)
@@ -41,6 +41,5 @@ elif (opcion == 5):
 elif (opcion == 6):
     letra = input("Letra inicial del nombre de hospital: ")
     hospitales = service.getHospitalLetraInicial(letra)
-    for hosp in hospitales:
-        print(f"{hosp.id} - {hosp.nombre} - {hosp.direccion} - {hosp.telefono} - {hosp.camas}")
+    dibujarHospitales(hospitales)
 print("Fin de programa")
